@@ -213,3 +213,268 @@ while True:
 
     time.sleep_ms(200)
 
+
+# 🚀 PILLGUARD X – Smart Medicine Dispenser
+
+### An IoT-Based Intelligent Medication Management System
+
+![Project](https://img.shields.io/badge/Project-IoT%20Based-blue)
+![Platform](https://img.shields.io/badge/Platform-ESP32-green)
+![Language](https://img.shields.io/badge/Language-MicroPython-yellow)
+![Application](https://img.shields.io/badge/App-MIT%20App%20Inventor-orange)
+![Status](https://img.shields.io/badge/Status-In%20Development-purple)
+
+---
+
+## 📌 Project Overview
+
+PILLGUARD X is an IoT-based Smart Medicine Dispenser designed to support elderly people, patients and individuals who require regular medication.
+
+The system uses an ESP32 microcontroller as its central processing unit to automate medicine dispensing, monitor tablet removal and manage medication schedules.
+
+An Android application developed using MIT App Inventor allows caretakers to configure three independent medicine slots by entering medicine names, tablet quantities and scheduled timings through Bluetooth communication.
+
+The system provides medication reminders, tablet-taking confirmation and medicine stock updates to improve medication adherence and reduce the possibility of missed doses.
+
+---
+
+## 🎯 Objectives
+
+- Automate medicine dispensing using servo motors.
+- Provide timely medication reminders.
+- Detect tablet removal using IR sensors.
+- Monitor remaining tablet quantities.
+- Allow caretakers to configure medicine schedules through a mobile application.
+- Establish wireless communication between ESP32 and Android.
+- Improve medication management for elderly people.
+
+---
+
+## ✨ Key Features
+
+### 1. Three-Slot Medicine Management
+- Supports three independent medicine storage slots.
+- Caretakers can configure medicine names, quantities and timings.
+- Each slot maintains its own medication schedule.
+
+### 2. Automatic Medicine Dispensing
+- Servo motors control the medicine dispensing mechanism.
+- The corresponding slot operates according to the programmed schedule.
+
+### 3. Medicine Reminder System
+- RTC module maintains accurate time.
+- Buzzer alerts patients when medication is due.
+
+### 4. Tablet-Taking Detection
+- IR sensor detects tablet removal from the pickup area.
+- ESP32 processes the sensor input to identify confirmed removal.
+
+### 5. Caretaker Notifications
+- Medicine should be taken alert.
+- Medicine taken confirmation.
+- Remaining medicine stock updates.
+- Low-stock alerts (planned enhancement).
+
+### 6. Bluetooth Communication
+- Connects ESP32 with an Android application.
+- Enables wireless medicine configuration.
+- Transfers medication status to the caretaker.
+
+---
+
+## 🔧 Hardware Requirements
+
+| Component | Purpose |
+|---|---|
+| ESP32 | Main controller |
+| Servo Motors (3) | Medicine dispensing |
+| IR Sensor | Tablet removal detection |
+| DS3231 RTC | Time scheduling |
+| Buzzer | Medication reminder |
+| HC-05 Bluetooth Module (if using MicroPython) | Bluetooth Classic communication |
+| Power Supply | Hardware power |
+| Medicine Storage | Three tablet compartments |
+
+---
+
+## 💻 Software Requirements
+
+| Software | Purpose |
+|---|---|
+| Arduino IDE / MicroPython | ESP32 programming |
+| MIT App Inventor | Android application development |
+| Bluetooth | Wireless communication |
+| Embedded C++ / Python | Controller programming |
+
+**Note:** Bluetooth implementation depends on the selected ESP32 firmware. MIT App Inventor BluetoothClient uses Bluetooth Classic SPP. For MicroPython, an HC-05 module can provide this connection.
+
+---
+
+## ⚙️ Working Principle
+
+1. The caretaker opens the Android application.
+2. The application connects to ESP32 through Bluetooth.
+3. The caretaker enters the medicine name, tablet quantity and dosage time for each slot.
+4. ESP32 receives and stores the configuration.
+5. The RTC continuously provides the current time.
+6. When the scheduled time arrives, the buzzer alerts the patient.
+7. The corresponding servo motor operates to dispense the medicine.
+8. The IR sensor checks whether the tablet has been removed.
+9. ESP32 updates the medicine stock after confirmed removal.
+10. The caretaker receives the updated medicine status through Bluetooth.
+
+---
+
+## 📱 Android Application – MIT App Inventor
+
+The mobile application provides a simple interface for caretakers.
+
+### Application Functions
+
+- Bluetooth device connection.
+- Medicine name configuration.
+- Tablet quantity configuration.
+- Medication time selection.
+- Three-slot medicine management.
+- Medicine-taking status display.
+- Remaining stock monitoring.
+
+### Bluetooth Communication Format
+
+Example configuration message:
+
+```text
+S1,Paracetamol,30,9,30;
+S2,VitaminC,30,13,00;
+S3,Aspirin,30,21,00;
+```
+
+Message structure:
+
+```text
+Slot,Medicine_Name,Quantity,Hour,Minute;
+```
+
+---
+
+## 📊 System Architecture
+
+```text
+       CARETAKER
+           |
+           v
+    ANDROID APPLICATION
+      (MIT App Inventor)
+           |
+           v
+    BLUETOOTH COMMUNICATION
+           |
+           v
+          ESP32
+           |
+     +-----+------+
+     |     |      |
+     v     v      v
+    RTC  BUZZER  SERVO
+                 MOTORS
+                   |
+                   v
+             MEDICINE SLOTS
+                   |
+                   v
+               IR SENSOR
+                   |
+                   v
+             ESP32 PROCESSING
+                   |
+                   v
+          STOCK UPDATE / STATUS
+                   |
+                   v
+           CARETAKER APP
+```
+
+---
+
+## 🔔 Notification System
+
+| Event | System Response |
+|---|---|
+| Scheduled medicine time | Buzzer alert |
+| Tablet removed | Medicine taken notification |
+| Tablet not removed | Missed-dose notification |
+| Remaining stock low | Low-stock notification |
+| New medicine configuration | Configuration confirmation |
+
+---
+
+## 🚀 Future Enhancements
+
+- Load-cell integration for weight-based tablet stock verification.
+- AI-based medication adherence analysis.
+- Wi-Fi connectivity for remote monitoring.
+- Cloud-based medicine history.
+- Medicine expiry-date monitoring.
+- Missed-dose escalation to emergency contacts.
+- Improved dispensing mechanism for accurate single-tablet delivery.
+
+---
+
+## 🌍 Applications
+
+- Elderly care centres.
+- Home healthcare systems.
+- Hospitals and clinics.
+- Patients with chronic medication schedules.
+- Assisted living facilities.
+- Remote patient monitoring.
+
+---
+
+## 💡 Innovation
+
+PILLGUARD X combines embedded systems, IoT, automation and mobile application technology to create an intelligent medication management solution.
+
+Its primary innovation is the integration of automatic dispensing, tablet-removal confirmation, scheduled reminders and caretaker communication in a compact three-slot system.
+
+---
+
+ 👨‍💻 Project Information
+
+**Project Name:** PILLGUARD X
+
+**Domain:** IoT | Embedded Systems | Healthcare Automation
+
+**Controller:** ESP32
+
+**Mobile Application:** MIT App Inventor
+
+**Communication:** Bluetooth
+
+**Programming:** MicroPython / Embedded C++
+
+**Project Type:** Engineering / Innovation Project
+
+---
+
+## 🤝 Contributions
+
+Suggestions, improvements and innovative ideas are welcome!
+
+Feel free to explore this repository and contribute to making medication management smarter and safer.
+
+---
+
+## ⭐ Support
+
+If you find this project interesting, consider giving this repository a ⭐ on GitHub!
+
+### Making Medication Smarter. Making Healthcare Safer. 🚀
+
+**PILLGUARD X – Your Smart Medication Guardian.**
+
+
+
+
+    
+
